@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kayani Poongovan – Skill Development E-Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink:       #1a1410;
+      --cream:     #f5f0e8;
+      --parchment: #ede6d5;
+      --gold:      #b8955a;
+      --gold-lt:   #d4b483;
+      --rust:      #8b4513;
+      --mist:      #c8bfaf;
+      --white:     #faf8f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--mist);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600; letter-spacing: .06em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink);
+      font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+      opacity: .7; transition: opacity .2s, color .2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      background: linear-gradient(160deg, var(--parchment) 0%, var(--cream) 60%, #e8dfc8 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; right: 0; height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+    .hero-tag {
+      font-size: .7rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-tag::before, .hero-tag::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold-lt);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 6.5rem);
+      font-weight: 300; line-height: 1.05; letter-spacing: -.01em;
+      margin-bottom: 8px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: .85rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--rust); margin-top: 16px; opacity: .8;
+    }
+    .hero-desc {
+      max-width: 560px; margin: 28px auto 0;
+      font-size: .93rem; color: #5a4e3e; line-height: 1.75;
+    }
+    .hero-contacts {
+      display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap; justify-content: center;
+    }
+    .hero-contacts a {
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--mist);
+      padding-bottom: 2px; transition: border-color .2s, color .2s;
+    }
+    .hero-contacts a:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── SECTION WRAPPER ── */
+    section {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.15; margin-bottom: 48px;
+    }
+    .divider {
+      width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--mist), transparent);
+      margin: 0 0 100px;
+    }
+
+    /* ── PERSONAL STATEMENT ── */
+    .statement-box {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-left: 4px solid var(--gold);
+      padding: 48px 52px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-style: italic; line-height: 1.8;
+      color: #3a2e20;
+      position: relative;
+    }
+    .statement-box::before {
+      content: '\201C';
+      font-size: 8rem; line-height: 0; position: absolute;
+      top: 60px; left: 28px; color: var(--gold-lt); opacity: .4;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ── SKILLS GRID ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      padding: 24px 20px;
+      text-align: center;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(184,149,90,.12);
+      border-color: var(--gold-lt);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .skill-name {
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+    }
+
+    /* ── TIMELINE (Education / Experience) ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item {
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 24px; padding: 32px 0;
+      border-bottom: 1px solid var(--parchment);
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp .5s ease forwards;
+    }
+    .tl-item:nth-child(1) { animation-delay: .05s; }
+    .tl-item:nth-child(2) { animation-delay: .15s; }
+    .tl-item:nth-child(3) { animation-delay: .25s; }
+    .tl-item:nth-child(4) { animation-delay: .35s; }
+    .tl-date {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); padding-top: 4px; text-align: right;
+    }
+    .tl-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; margin-bottom: 4px;
+    }
+    .tl-role {
+      font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--rust); margin-bottom: 10px;
+    }
+    .tl-body { font-size: .88rem; color: #5a4e3e; }
+    .tl-body ul { padding-left: 18px; }
+    .tl-body li { margin-bottom: 4px; }
+
+    /* ── GALLERY COLLAGE ── */
+    .gallery-section { padding: 0 24px 100px; max-width: 1100px; margin: 0 auto; }
+    .gallery-label {
+      font-size: .68rem; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .gallery-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 300; margin-bottom: 32px;
+    }
+
+    /* Masonry-style collage */
+    .collage {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 180px;
+      gap: 8px;
+    }
+    .collage-item {
+      overflow: hidden; position: relative;
+      background: var(--parchment);
+      cursor: pointer;
+    }
+    .collage-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .collage-item:nth-child(5) { grid-column: span 2; }
+    .collage-item:nth-child(8) { grid-column: span 2; grid-row: span 2; }
+    .collage-item:nth-child(10) { grid-column: span 2; }
+
+    .collage-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(15%) contrast(1.05) brightness(0.97);
+      transition: transform .45s ease, filter .45s ease;
+    }
+    .collage-item:hover img {
+      transform: scale(1.06);
+      filter: sepia(0%) contrast(1.08) brightness(1.02);
+    }
+    .collage-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(184,149,90,.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Placeholder tiles when no image */
+    .collage-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 8px;
+      background: var(--parchment);
+      border: 2px dashed var(--mist);
+      color: var(--mist);
+      font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .collage-placeholder span { font-size: 1.6rem; }
+
+    /* ── DOWNLOAD BUTTON ── */
+    .download-wrap {
+      margin-top: 40px; display: flex; align-items: center; gap: 16px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px;
+      background: var(--ink); color: var(--cream);
+      text-decoration: none;
+      font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      border: 1px solid var(--ink);
+      transition: background .25s, color .25s;
+    }
+    .btn-download:hover { background: var(--gold); border-color: var(--gold); color: var(--white); }
+    .btn-download svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ── VOLUNTEER ── */
+    .volunteer-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    }
+    .vol-card {
+      background: var(--white); border: 1px solid var(--mist); padding: 32px 28px;
+      transition: box-shadow .25s;
+    }
+    .vol-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.07); }
+    .vol-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; margin-bottom: 8px; color: var(--gold);
+    }
+    .vol-card p { font-size: .87rem; color: #5a4e3e; }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(26,20,16,.92); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 88vw; max-height: 88vh; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 24px; right: 32px;
+      color: var(--cream); font-size: 2rem; cursor: pointer;
+      background: none; border: none; line-height: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: var(--mist);
+      text-align: center; padding: 48px 24px;
+      font-size: .75rem; letter-spacing: .1em;
+    }
+    footer strong { color: var(--gold); }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .statement-box { padding: 32px 24px; }
+      .tl-item { grid-template-columns: 1fr; gap: 4px; }
+      .tl-date { text-align: left; }
+      .collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+      .collage-item:nth-child(8) { grid-column: span 2; }
+      .volunteer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">K · P</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#volunteer">Volunteer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-tag">Skill Development E-Portfolio</div>
+  <h1>Kayani<br/><em>Poongovan</em></h1>
+  <p class="hero-sub">Junior Finance Analyst · University of Kelaniya</p>
+  <p class="hero-desc">
+    A dedicated Bachelor of Business Management (Honors) student specializing in
+    Accounting Information Systems — bridging financial strategy with technology
+    to drive organizational growth.
+  </p>
+  <div class="hero-contacts">
+    <a href="tel:+94758627090">+94 75 862 7090</a>
+    <a href="mailto:kayanipoongovan@gmail.com">kayanipoongovan@gmail.com</a>
+    <a href="#">Kandapola, Nuwara Eliya</a>
+  </div>
+</div>
+
+<!-- PERSONAL STATEMENT -->
+<section id="statement">
+  <p class="section-label">Introduction</p>
+  <h2 class="section-title">Personal Statement</h2>
+  <div class="statement-box">
+    My internship at Melwire Rolling (PVT) LTD as a Junior Finance Analyst has been a
+    transformative chapter in my professional journey. Stepping into a live corporate
+    finance environment — one that spans Food &amp; Beverage, Leisure, Manufacturing, and
+    Pharmaceutical sectors — has sharpened not only my technical capabilities but also
+    my interpersonal and professional character. I have grown in my ability to communicate
+    complex financial data to executive stakeholders, collaborate across functions, and lead
+    with integrity. This portfolio is a curated reflection of the skills I have developed,
+    the values I hold, and the professional I am becoming. Each piece of evidence presented
+    here represents a real milestone in my development — from punctuality records and team
+    collaborations to leadership roles and cultural understanding. I am proud of this journey
+    and committed to continuous growth.
+  </div>
+</section>
+<div class="divider" style="max-width:1100px;margin:0 auto 0;"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Core Competencies</p>
+  <h2 class="section-title">Skills Developed</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🌱</div><div class="skill-name">Personality Development</div></div>
+    <div class="skill-card"><div class="skill-icon">🎭</div><div class="skill-name">Impression Management</div></div>
+    <div class="skill-card"><div class="skill-icon">⏱</div><div class="skill-name">Punctuality</div></div>
+    <div class="skill-card"><div class="skill-icon">🏅</div><div class="skill-name">Leadership</div></div>
+    <div class="skill-card"><div class="skill-icon">🤝</div><div class="skill-name">Teamwork</div></div>
+    <div class="skill-card"><div class="skill-icon">💡</div><div class="skill-name">Emotional Intelligence</div></div>
+    <div class="skill-card"><div class="skill-icon">🧭</div><div class="skill-name">Attitudes &amp; Values</div></div>
+    <div class="skill-card"><div class="skill-icon">🌍</div><div class="skill-name">Cultural Diversity</div></div>
+    <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Management Skills</div></div>
+    <div class="skill-card"><div class="skill-icon">🔍</div><div class="skill-name">Critical Thinking</div></div>
+  </div>
+</section>
+<div class="divider" style="max-width:1100px;margin:0 auto 0;"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2022 – Present</div>
+      <div>
+        <div class="tl-org">University of Kelaniya</div>
+        <div class="tl-role">Bachelor of Business Management (Hons) – Accounting Information Systems</div>
+        <p class="tl-body">Specializing in the intersection of accountancy and technology — studying financial management, ERP systems, and data-driven business operations.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2019 – 2021</div>
+      <div>
+        <div class="tl-org">Keynesia International School – Nuwara Eliya</div>
+        <div class="tl-role">GCE Advanced Level</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">2008 – 2019</div>
+      <div>
+        <div class="tl-org">Republican International School – Nuwara Eliya</div>
+        <div class="tl-role">GCE Ordinary Level</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider" style="max-width:1100px;margin:0 auto 0;"></div>
+
+<!-- WORK EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Professional Journey</p>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">2025 – Present</div>
+      <div>
+        <div class="tl-org">Melwire Rolling (PVT) LTD</div>
+        <div class="tl-role">Junior Finance Analyst</div>
+        <div class="tl-body">
+          <ul>
+            <li>Preparing, reviewing, and analyzing financial statements including Balance Sheets, P&amp;L, Cash Flow, and Management Reports.</li>
+            <li>ERP-based financial reporting with hands-on experience in generating management reports and reconciling data.</li>
+            <li>Actively involved in ERP implementation — requirement gathering, system testing, data validation, and user coordination.</li>
+            <li>Financial statement analysis covering variance, profitability, cost analysis, budgeting, and forecasting.</li>
+            <li>Working across Food &amp; Beverage, Leisure, Manufacturing, and Pharmaceutical sectors.</li>
+            <li>Directly reporting to CFOs via executive-level financial reports, dashboards, and presentations.</li>
+            <li>Proficient in Microsoft Power BI for interactive dashboards and KPI tracking.</li>
+            <li>Cross-functional collaboration with finance, operations, and management teams.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK GALLERY -->
+<div class="gallery-section" id="gallery">
+  <p class="gallery-label">Workplace Evidence</p>
+  <h2 class="gallery-title">Work Gallery</h2>
+  <div class="collage" id="workCollage">
+    <!-- Images M1–M12 will load here. Add your JPEG files named M1.jpeg … M12.jpeg -->
+    <!-- Placeholder tiles shown below — replace with real <img> once files are added -->
+    <div class="collage-item" data-src="M1.jpeg"><div class="collage-placeholder"><span>🖼</span>M1</div></div>
+    <div class="collage-item" data-src="M2.jpeg"><div class="collage-placeholder"><span>🖼</span>M2</div></div>
+    <div class="collage-item" data-src="M3.jpeg"><div class="collage-placeholder"><span>🖼</span>M3</div></div>
+    <div class="collage-item" data-src="M4.jpeg"><div class="collage-placeholder"><span>🖼</span>M4</div></div>
+    <div class="collage-item" data-src="M5.jpeg"><div class="collage-placeholder"><span>🖼</span>M5</div></div>
+    <div class="collage-item" data-src="M6.jpeg"><div class="collage-placeholder"><span>🖼</span>M6</div></div>
+    <div class="collage-item" data-src="M7.jpeg"><div class="collage-placeholder"><span>🖼</span>M7</div></div>
+    <div class="collage-item" data-src="M8.jpeg"><div class="collage-placeholder"><span>🖼</span>M8</div></div>
+    <div class="collage-item" data-src="M9.jpeg"><div class="collage-placeholder"><span>🖼</span>M9</div></div>
+    <div class="collage-item" data-src="M10.jpeg"><div class="collage-placeholder"><span>🖼</span>M10</div></div>
+    <div class="collage-item" data-src="M11.jpeg"><div class="collage-placeholder"><span>🖼</span>M11</div></div>
+    <div class="collage-item" data-src="M12.jpeg"><div class="collage-placeholder"><span>🖼</span>M12</div></div>
+  </div>
+
+  <!-- ATTESTATION DOWNLOAD -->
+  <div class="download-wrap">
+    <a class="btn-download" href="AttestationLetter.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+      Download Attestation Letter (PDF)
+    </a>
+    <span style="font-size:.78rem;color:#8a7a66;">Supervisor-attested Cultural Diversity evidence</span>
+  </div>
+</div>
+
+<div class="divider" style="max-width:1100px;margin:0 auto 0;"></div>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <p class="section-label">Community &amp; Leadership</p>
+  <h2 class="section-title">Volunteer Involvement</h2>
+  <p style="margin-bottom:32px;color:#5a4e3e;font-size:.92rem;">
+    Member – Leo Club of Colombo Waters Meet · Served as Chairperson for selected projects
+  </p>
+  <div class="volunteer-grid">
+    <div class="vol-card">
+      <h3>❤️ Feeding Hearts</h3>
+      <p>Community service project to support hunger relief by providing essential needs to underprivileged individuals and street animals.</p>
+    </div>
+    <div class="vol-card">
+      <h3>🤲 Helping Hands</h3>
+      <p>Humanitarian project supporting communities affected by natural disasters. Most recently carried out for communities impacted by Cyclone Ditswah.</p>
+    </div>
+    <div class="vol-card">
+      <h3>🐾 Pawtiva</h3>
+      <p>Experimental community initiative providing food and care for street dogs and cats across the community.</p>
+    </div>
+    <div class="vol-card">
+      <h3>📢 Club Leadership</h3>
+      <p>Hosted General Meetings, coordinated event announcements, and led project planning and execution as Chairperson.</p>
+    </div>
+  </div>
+
+  <!-- VOLUNTEER GALLERY -->
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin:56px 0 24px;">Community Gallery</h3>
+  <div class="collage" id="leoCollage" style="grid-auto-rows:160px;">
+    <div class="collage-item" data-src="L1.jpeg"><div class="collage-placeholder"><span>🖼</span>L1</div></div>
+    <div class="collage-item" data-src="L2.jpeg"><div class="collage-placeholder"><span>🖼</span>L2</div></div>
+    <div class="collage-item" data-src="L3.jpeg"><div class="collage-placeholder"><span>🖼</span>L3</div></div>
+    <div class="collage-item" data-src="L4.jpeg"><div class="collage-placeholder"><span>🖼</span>L4</div></div>
+    <div class="collage-item" data-src="L5.jpeg"><div class="collage-placeholder"><span>🖼</span>L5</div></div>
+    <div class="collage-item" data-src="L6.jpeg"><div class="collage-placeholder"><span>🖼</span>L6</div></div>
+    <div class="collage-item" data-src="L7.jpeg"><div class="collage-placeholder"><span>🖼</span>L7</div></div>
+    <div class="collage-item" data-src="L8.jpeg"><div class="collage-placeholder"><span>🖼</span>L8</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Kayani Poongovan</strong> · Skill Development E-Portfolio<br/>
+  <span style="opacity:.6;font-size:.7rem;">University of Kelaniya · Bachelor of Business Management (Hons)</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img id="lightboxImg" src="" alt=""/>
+</div>
+
+<script>
+  // ── Load real images when they exist, keep placeholder otherwise ──
+  document.querySelectorAll('.collage-item').forEach(item => {
+    const src = item.getAttribute('data-src');
+    if (!src) return;
+    const img = new Image();
+    img.onload = () => {
+      item.innerHTML = `<img src="${src}" alt="${src}"/><div class="collage-overlay"></div>`;
+      item.addEventListener('click', () => openLightbox(src));
+    };
+    img.src = src;
+  });
+
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeLightbox();
+  });
+
+  // ── Scroll fade-in ──
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.animationPlayState = 'running'; });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.tl-item, .skill-card, .vol-card').forEach(el => {
+    el.style.animationPlayState = 'paused';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
